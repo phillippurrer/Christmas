@@ -212,7 +212,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);margin-top:34px}
   <div class="pairs" id="pairs"></div>
   <button class="btn primary" id="draw">Lose ziehen</button>
   <div id="out" class="hidden">
-    <h2 style="margin-top:30px">Ziehung <span class="gold" id="did"></span> – jetzt verschicken</h2>
+    <h2 style="margin-top:30px">Lose gezogen – jetzt verschicken<span id="did" hidden></span></h2>
     <p class="note">Tipp auf WhatsApp, wähl die Person aus, fertig. Öffne nur deinen eigenen Link.</p>
     <div class="list" id="list"></div>
     <button class="btn ghost" id="redo">Neu ziehen</button>
@@ -356,7 +356,7 @@ function bindAdmin() {
 function showReveal(x) {
   $("#hello").innerHTML = `Psst, <span class="gold">${N[x.g]}</span> …`;
   cur = x;
-  $("#drawinfo").textContent = `Ziehung ${dname(x.d)} · bis zur Bescherung geheim halten`;
+  $("#drawinfo").textContent = "Pssst – bis zur Bescherung geheim halten!";
 }
 let cur = null, timers = [];
 const later = (f, ms) => timers.push(setTimeout(f, ms));
