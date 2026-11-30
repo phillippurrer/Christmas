@@ -110,6 +110,13 @@ p{margin:0 0 14px}
 .rname .big{font:400 clamp(66px,19vw,104px)/1.15 "Great Vibes",cursive;color:#ffd45e;text-shadow:0 0 28px rgba(255,212,94,.75),0 3px 0 #8a5a12;padding:0 10px}
 .stage .tap{position:absolute;bottom:10%;left:0;right:0;text-align:center;color:#cfe3d7;font-size:15px;opacity:0;transition:opacity .6s}
 .stage.revealed .tap{opacity:.85;transition-delay:1.6s}
+.secret{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(#c8312b,#8f1d1a);color:#fff;border-radius:18px;padding:16px 18px;margin:4px 0 20px;box-shadow:inset 0 0 0 2px #e8b94a,0 10px 24px rgba(0,0,0,.3)}
+.secret .seal{flex:none;width:56px;height:56px;margin-top:2px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.secret h2{font:800 24px/1.1 Fraunces,Georgia,serif;margin:0 0 6px;color:#ffd45e}
+.secret ul{margin:0;padding-left:18px;font-size:16px;line-height:1.45}
+.secret li{margin:2px 0}
+.secret b{color:#ffd45e}
+.rname .shh{display:block;margin-top:10px;font:800 16px Nunito,sans-serif;color:#ff8a80}
 .holly{position:absolute;top:-22px;right:-10px;width:78px;transform:rotate(12deg)}
 /* Anhänger */
 .tag{position:relative;background:var(--card);color:var(--cardink);border-radius:18px 18px 18px 18px;padding:30px 24px 24px;margin:-40px auto 0;max-width:420px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:scale(.7) translateY(30px);opacity:0;transition:all .7s cubic-bezier(.2,.8,.2,1.3) .35s}
@@ -117,7 +124,7 @@ p{margin:0 0 14px}
 .tag::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--gold2)}
 .tag small{display:block;font-weight:800;color:#5d6d64;margin-top:8px}
 .tag .who{font:800 clamp(40px,11vw,58px)/1.05 Fraunces,Georgia,serif;color:var(--red);margin:6px 0 4px}
-.meta{font-size:14px;color:#5d6d64}
+.meta{font-size:15px;font-weight:800;color:#a4241f}
 /* Organisator */
 .rules{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:8px}
 .rules li{padding-left:30px;position:relative}
@@ -165,6 +172,17 @@ footer{text-align:center;font-size:13px;color:var(--soft);margin-top:34px}
 <section id="reveal" class="hidden">
   <h1 id="hello">Psst …</h1>
   <p class="warn hidden" id="oldlink">Achtung: Dieser Link ist von einer älteren Ziehung und gilt nicht mehr. Frag Phillip nach deinem neuen Link.</p>
+  <div class="secret" role="note">
+    <svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#a4241f"/><circle cx="32" cy="32" r="22" fill="none" stroke="#e8b94a" stroke-width="2" stroke-dasharray="3 3"/><rect x="22" y="29" width="20" height="15" rx="3" fill="#e8b94a"/><path d="M26 29v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#e8b94a" stroke-width="3.5"/><circle cx="32" cy="36" r="2.4" fill="#a4241f"/></svg>
+    <div>
+      <h2>Streng geheim!</h2>
+      <ul>
+        <li><b>Niemand</b> erfährt, wen du gezogen hast – auch nicht dein Partner.</li>
+        <li>Nicht verraten, nicht andeuten, nicht herumfragen.</li>
+        <li>Aufgelöst wird erst bei der Bescherung.</li>
+      </ul>
+    </div>
+  </div>
   <p class="lead" id="sub">Am Christbaum hängen vier Kugeln – in jeder steckt jemand aus der Familie. Schau, dass dir keiner über die Schulter schaut.</p>
   <div class="scene"><div class="treewrap" id="treewrap"><svg class="tree" viewBox="0 0 260 300" aria-hidden="true">
   
@@ -184,10 +202,6 @@ footer{text-align:center;font-size:13px;color:var(--soft);margin-top:34px}
     <p class="meta after" id="drawinfo"></p>
     <button class="btn ghost small after" id="close" style="color:var(--cardink);border-color:#c9c2b2">Wieder verstecken</button>
   </div>
-  <details>
-    <summary>Die Regeln</summary>
-    <p>Niemand zieht sich selbst oder den eigenen Partner. Und vor allem: Wer wen hat, bleibt bis zur Bescherung streng geheim.</p>
-  </details>
 </section>
 
 <!-- Ansicht: Losmaschine für Phillip -->
@@ -207,7 +221,8 @@ footer{text-align:center;font-size:13px;color:var(--soft);margin-top:34px}
   <ul class="rules">
     <li>Niemand zieht sich selbst</li>
     <li>Niemand zieht den eigenen Partner</li>
-    <li>Streng vertraulich: jede/r öffnet nur den eigenen Link</li>
+    <li><b>Streng geheim:</b> niemand erfährt, wer wen hat – auch nicht der Partner</li>
+    <li>Jede/r öffnet nur den eigenen Link</li>
   </ul>
   <div class="pairs" id="pairs"></div>
   <button class="btn primary" id="draw">Lose ziehen</button>
@@ -225,7 +240,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);margin-top:34px}
   <p class="lead">Dieser Wichtel-Link ist unvollständig. Bitte öffne ihn nochmal direkt aus der Nachricht, oder frag Phillip nach einem neuen.</p>
 </section>
 
-<div class="stage" id="stage"><div class="rays"></div><div class="flash"></div><div class="rname"><small>Dein Wichtelkind heuer</small><div class="big" id="bigname"></div></div><div class="tap">Tippen zum Weiter</div></div>
+<div class="stage" id="stage"><div class="rays"></div><div class="flash"></div><div class="rname"><small>Dein Wichtelkind heuer</small><div class="big" id="bigname"></div><span class="shh">Streng geheim – niemandem verraten!</span></div><div class="tap">Tippen zum Weiter</div></div>
 
 <section id="live" class="live hidden">
   <h2>Wer hat schon gezogen?</h2>
@@ -356,7 +371,7 @@ function bindAdmin() {
 function showReveal(x) {
   $("#hello").innerHTML = `Psst, <span class="gold">${N[x.g]}</span> …`;
   cur = x;
-  $("#drawinfo").textContent = "Pssst – bis zur Bescherung geheim halten!";
+  $("#drawinfo").textContent = "Streng geheim – niemandem verraten, auch nicht dem Partner!";
 }
 let cur = null, timers = [];
 const later = (f, ms) => timers.push(setTimeout(f, ms));
