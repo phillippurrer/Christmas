@@ -327,7 +327,7 @@ function renderAdmin() {
   $("#did").textContent = dname(state.d);
   $("#list").innerHTML = state.tokens.map((tk, g) => {
     const url = BASE + "#" + tk;
-    const msg = `Hallo ${N[g]}! 🎄🎁 Hier ist dein geheimes Wichtellos für Weihnachten – nur für dich, nicht weitersagen 🤫\n${url}`;
+    const msg = `Hallo ${N[g]}! 🎄\n\nHeuer wird bei uns gewichtelt! 🎁 Unter deinem persönlichen Link kannst du jetzt deinen Wichtel ziehen – such dir einfach eine Christbaumkugel aus:\n\n${url}\n\n🤫 Ganz wichtig: Wen du gezogen hast, bleibt STRENG GEHEIM – niemandem verraten, auch nicht deinem Partner! Der Link ist nur für dich, bitte nicht weiterleiten.\n\nFrohe Weihnachten! ✨`;
     return `<div class="row${state.sent[g] ? " sent" : ""}" data-g="${g}">
       <b>${N[g]}</b>
       <a class="btn small wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>
